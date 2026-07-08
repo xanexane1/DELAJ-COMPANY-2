@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socials | Delaj Company</title>
+  <style>
+    :root {
+      --primary: #4b3b8a;
+      --secondary: #f7f3ff;
+      --accent: #ff6b35;
+      --text: #1f1f33;
+      --muted: #555;
+      --border: rgba(75, 59, 138, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #f6f4ff 0%, #ffffff 100%);
+      color: var(--text);
+    }
+
+    body {
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      position: relative;
+    }
+
+    .menu-checkbox {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .menu-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      font-size: 1.35rem;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      user-select: none;
+    }
+
+    .menu-icon:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(75, 59, 138, 0.14);
+    }
+
+    .menu {
+      position: absolute;
+      right: 0;
+      top: 68px;
+      width: 220px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 0;
+      box-shadow: 0 36px 60px rgba(75, 59, 138, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+      z-index: 10;
+    }
+
+    .menu-checkbox:checked + .menu-icon + .menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu a {
+      display: block;
+      padding: 14px 20px;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: background 150ms ease;
+    }
+
+    .menu a:hover {
+      background: #f5f1ff;
+    }
+
+    .section {
+      margin-top: 72px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      color: #2d254f;
+    }
+
+    .section p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(75, 59, 138, 0.12);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 72px;
+      padding: 28px 0 0;
+      border-top: 1px solid rgba(75, 59, 138, 0.1);
+      text-align: center;
+    }
+
+    .footer p {
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu {
+        right: auto;
+        left: 0;
+        width: 100%;
+      }
+
+      .social-links {
+        gap: 16px;
+      }
+
+      .social-link {
+        width: 80px;
+        height: 80px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Delaj Company</div>
+      <div class="menu-toggle">
+        <input class="menu-checkbox" type="checkbox" id="menu-checkbox" />
+        <label class="menu-icon" for="menu-checkbox" aria-label="Open menu">☰</label>
+        <nav class="menu" id="mainMenu">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="socials.html">Socials</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Connect with us</h2>
+      <p>Follow Delaj Company on social media to stay updated with our latest projects, insights, and announcements.</p>
+      
+      <div class="social-links">
+        <a href="https://instagram.com/Delajcomp" target="_blank" class="social-link">Instagram</a>
+        <a href="https://twitter.com/Delajcomp" target="_blank" class="social-link">Twitter</a>
+        <a href="https://facebook.com/Delajcomp" target="_blank" class="social-link">Facebook</a>
+        <a href="https://linkedin.com/company/Delajcomp" target="_blank" class="social-link">LinkedIn</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 Delaj Company. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

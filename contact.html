@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Delaj Company</title>
+  <style>
+    :root {
+      --primary: #4b3b8a;
+      --secondary: #f7f3ff;
+      --accent: #ff6b35;
+      --text: #1f1f33;
+      --muted: #555;
+      --border: rgba(75, 59, 138, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #f6f4ff 0%, #ffffff 100%);
+      color: var(--text);
+    }
+
+    body {
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      position: relative;
+    }
+
+    .menu-checkbox {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .menu-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      font-size: 1.35rem;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      user-select: none;
+    }
+
+    .menu-icon:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(75, 59, 138, 0.14);
+    }
+
+    .menu {
+      position: absolute;
+      right: 0;
+      top: 68px;
+      width: 220px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 0;
+      box-shadow: 0 36px 60px rgba(75, 59, 138, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+      z-index: 10;
+    }
+
+    .menu-checkbox:checked + .menu-icon + .menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu a {
+      display: block;
+      padding: 14px 20px;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: background 150ms ease;
+    }
+
+    .menu a:hover {
+      background: #f5f1ff;
+    }
+
+    .section {
+      margin-top: 72px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #2d254f;
+    }
+
+    .section p.subtitle {
+      max-width: 680px;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .contact-form-card {
+      background: #ffffff;
+      border: 1px solid rgba(75, 59, 138, 0.08);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 20px 48px rgba(59, 34, 153, 0.08);
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 20px;
+    }
+
+    .contact-card h3,
+    .contact-form-card h3 {
+      color: #2d254f;
+      margin-bottom: 12px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .contact-list strong {
+      color: var(--text);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #2d254f;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font: inherit;
+      color: var(--text);
+      background: #fcfbff;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(75, 59, 138, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 6px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(75, 59, 138, 0.12);
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 72px;
+      padding: 28px 0 0;
+      border-top: 1px solid rgba(75, 59, 138, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .socials a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header,
+      .section-header,
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu {
+        right: auto;
+        left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Delaj Company</div>
+      <div class="menu-toggle">
+        <input class="menu-checkbox" type="checkbox" id="menu-checkbox" />
+        <label class="menu-icon" for="menu-checkbox" aria-label="Open menu">☰</label>
+        <nav class="menu" id="mainMenu">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="socials.html">Socials</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="subtitle">Ready to start a project or ask a question? Reach out and let us help you turn your ideas into results.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Contact details</h3>
+          <div class="contact-list">
+            <div><strong>Phone:</strong> 0806 797 2263</div>
+            <div><strong>Social:</strong> @Delajcomp</div>
+            <div><strong>Email:</strong> info@delajcompany.com</div>
+            <div><strong>Location:</strong> Lagos, Nigeria</div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Send us a message</h3>
+          <form class="contact-form" method="post" action="https://formspree.io/f/maqgkroa">
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="Enter your email" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Your message</label>
+              <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <p>&copy; 2026 Delaj Company. All rights reserved.</p>
+      </div>
+      <div class="socials">
+        <a href="https://instagram.com/Delajcomp" target="_blank">Instagram</a>
+        <a href="https://twitter.com/Delajcomp" target="_blank">Twitter</a>
+        <a href="https://facebook.com/Delajcomp" target="_blank">Facebook</a>
+        <a href="https://linkedin.com/company/Delajcomp" target="_blank">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
